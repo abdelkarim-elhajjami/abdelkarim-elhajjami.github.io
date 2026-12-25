@@ -1,0 +1,690 @@
+/* Breakpoints: 1000px (tablet), 700px (phone), 560px (small phone). */
+
+:root {
+  --paper: #f9f9f6;
+  --ink: #191917;
+  --text: #494946;
+  --rule: #c8c8c2;
+  --accent: #ff4d10;
+  --accent-dark: #b63200;
+  --highlight: #ffd3c1;
+
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --column-gap: clamp(19px, 2.2vw, 36px);
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  width: min(88%, 1310px);
+  margin: auto;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+pre,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 550;
+}
+
+h1 {
+  margin: 0.25em 0 0.3em;
+  font-size: clamp(3rem, 7.35vw, 6.85rem);
+  line-height: 0.94;
+}
+
+h2 {
+  font-size: clamp(2rem, 2.9vw, 2.75rem);
+  line-height: 1.1;
+}
+
+h3 {
+  line-height: 1.18;
+}
+
+h4 {
+  font-size: 1.13rem;
+  line-height: 1.25;
+}
+
+p {
+  color: var(--text);
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline var(--accent) 1.5px;
+  text-underline-offset: 4px;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+a:hover,
+summary:hover {
+  color: var(--accent-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+section {
+  padding: clamp(36px, 3.3vw, 54px) 0 clamp(52px, 5vw, 82px);
+  border-top: 1px solid var(--rule);
+}
+
+details {
+  margin-top: 18px;
+}
+
+summary {
+  width: fit-content;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: "+";
+  margin-right: 8px;
+  color: var(--accent-dark);
+}
+
+details[open] > summary::before {
+  content: "−";
+}
+
+/* Shared pieces */
+
+.eyebrow,
+.tag,
+.meta {
+  font: 500 0.81rem/1.4 var(--mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+}
+
+.tag {
+  color: var(--text);
+}
+
+.statement {
+  max-width: 34em;
+  color: var(--ink);
+  font-size: clamp(1.38rem, 2.08vw, 2rem);
+  font-weight: 450;
+  line-height: 1.26;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(22px, 2.65vw, 42px);
+  margin-top: 28px;
+  font-size: 0.97rem;
+  font-weight: 500;
+}
+
+/* A narrow label column, then the content */
+.split {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 64%);
+  gap: 4%;
+  align-items: start;
+}
+
+/* Header and footer */
+
+.site-header,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.65vw, 42px);
+  font-size: 0.97rem;
+  font-weight: 500;
+}
+
+.site-header a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header .contact-button {
+  padding: 11px 20px;
+  border-radius: 30px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.93rem;
+}
+
+.site-header .contact-button:hover {
+  background: var(--accent-dark);
+}
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+
+/* Introduction */
+
+.hero {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  align-items: center;
+  padding: clamp(54px, 5vw, 86px) 0 clamp(52px, 5.1vw, 85px);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text p {
+  width: 94%;
+  max-width: 31em;
+  text-wrap: pretty;
+}
+
+.hero-text .hero-lead {
+  max-width: 23em;
+  color: var(--ink);
+  font-size: clamp(1.2rem, 1.72vw, 1.6rem);
+  line-height: 1.34;
+}
+
+.portrait {
+  width: 106%;
+  margin-left: -3%;
+  mix-blend-mode: darken;
+}
+
+.background {
+  display: grid;
+  grid-template-columns: 47fr 53fr;
+  gap: clamp(24px, 3vw, 48px);
+  padding-bottom: clamp(44px, 4.6vw, 76px);
+}
+
+.background p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.background a {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Synthline */
+
+.project-head h2 {
+  margin-top: 0.23em;
+  font-size: clamp(2.8rem, 4.9vw, 4.65rem);
+}
+
+.project-head .statement + p {
+  max-width: 40em;
+  font-size: clamp(1rem, 1.27vw, 1.18rem);
+}
+
+.view-switch {
+  display: flex;
+  gap: 26px;
+  margin-top: 38px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.view-switch button {
+  margin-bottom: -1px;
+  padding-bottom: 11px;
+  border-bottom: 2px solid transparent;
+  color: var(--text);
+  font-size: 0.97rem;
+  font-weight: 500;
+}
+
+.view-switch button:hover {
+  color: var(--accent-dark);
+}
+
+.view-switch button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* How it works */
+
+.process {
+  margin-top: 26px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--column-gap);
+  padding-bottom: 36px;
+}
+
+.steps h3 {
+  margin: 21px 0 10px;
+  font-size: clamp(1.15rem, 1.55vw, 1.42rem);
+}
+
+/* Inside the SDK */
+
+.sdk {
+  padding: clamp(24px, 3.2vw, 48px) 0 36px;
+}
+
+.sdk-notes .tag {
+  margin-bottom: 10px;
+}
+
+.sdk-notes h3 {
+  margin-bottom: 26px;
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+}
+
+.sdk-notes h4 {
+  margin: 20px 0 4px;
+}
+
+.code {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.code figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--rule);
+  font: 500 0.84rem/1.4 var(--mono);
+}
+
+.code figcaption span::before {
+  content: "$ ";
+  color: var(--accent-dark);
+}
+
+.code button {
+  font-size: 0.8rem;
+  text-decoration: underline var(--accent);
+  text-underline-offset: 4px;
+}
+
+.code pre {
+  padding: 18px;
+  overflow: auto;
+  font: 400 0.82rem/1.62 var(--mono);
+}
+
+.code .keyword {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.code .string {
+  color: #3d6b4f;
+}
+
+.code .number {
+  color: #8a4b00;
+}
+
+.code .comment {
+  color: #6b6b65;
+  font-style: italic;
+}
+
+/* Evaluation */
+
+.evaluation {
+  padding-top: 34px;
+  border-top: 1px dashed var(--rule);
+}
+
+.evaluation > .tag {
+  padding-top: 6px;
+}
+
+.evaluation details {
+  margin-top: 20px;
+}
+
+.evaluation details p {
+  margin-top: 14px;
+}
+
+/* Publications */
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.scholar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The drawing takes the width of one step of the process above */
+.publication {
+  display: grid;
+  grid-template-columns: max(200px, calc((100% - 3 * var(--column-gap)) / 4)) minmax(0, 1fr) auto;
+  gap: var(--column-gap);
+  align-items: start;
+  padding: 26px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.publication:last-child {
+  padding-bottom: 0;
+}
+
+.publication h3 {
+  max-width: 32em;
+  font-size: clamp(1.12rem, 1.5vw, 1.36rem);
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.publication h3 a {
+  text-decoration: none;
+}
+
+.publication p {
+  max-width: 44em;
+  margin-top: 8px;
+}
+
+.publication details {
+  margin-top: 12px;
+  font-size: 0.96rem;
+}
+
+.publication-link {
+  font-size: 0.96rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-bottom: 8px;
+}
+
+.meta time {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.meta time::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Contact */
+
+.contact .links {
+  min-height: clamp(2.2rem, 3.2vw, 3rem);
+  margin-top: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  body {
+    width: 90%;
+  }
+
+  h1 {
+    margin: 20px 0 22px;
+  }
+
+  .site-header {
+    padding: 18px 0;
+  }
+
+  .hero {
+    grid-template-columns: 49% 51%;
+    padding: 42px 0;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sdk .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+/* Phone */
+
+@media (max-width: 700px) {
+  h1 {
+    font-size: clamp(3.05rem, 15.65vw, 5.5rem);
+  }
+
+  section {
+    padding: 30px 0 44px;
+  }
+
+  .links {
+    gap: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .site-header nav {
+    gap: 13px;
+    font-size: 0.91rem;
+  }
+
+  /* Both links are repeated in the contact section */
+  .site-header .profile-link {
+    display: none;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 18px;
+    padding: 42px 0 24px;
+  }
+
+  .hero-text p {
+    width: 100%;
+  }
+
+  .hero-text .hero-lead {
+    font-size: 1.25rem;
+  }
+
+  .portrait {
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
+  }
+
+  .background {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 8px 0 40px;
+  }
+
+  .view-switch {
+    margin-top: 27px;
+  }
+
+  .process {
+    max-width: 460px;
+    margin-top: 22px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 22px;
+  }
+
+  .steps h3 {
+    margin: 0 0 6px;
+    font-size: 1.21rem;
+  }
+
+  .code pre {
+    padding: 14px;
+    font-size: 0.76rem;
+  }
+
+  .section-head {
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .publication {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .publication > img {
+    width: min(64%, 260px);
+  }
+
+  .publication-link {
+    justify-self: start;
+    margin-top: -6px;
+  }
+}
+
+/* Small phones: the contact button keeps its icon only */
+
+@media (max-width: 560px) {
+  .site-header nav {
+    gap: clamp(8px, 3.5vw, 17px);
+    font-size: 0.86rem;
+  }
+
+  .site-header .contact-button {
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+  }
+
+  .contact-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
