@@ -59,6 +59,11 @@ h1 {
   line-height: 1.08;
 }
 
+/* The last name never breaks at its hyphen */
+h1 span {
+  white-space: nowrap;
+}
+
 h2 {
   font-size: 1.5rem;
   line-height: 1.2;
