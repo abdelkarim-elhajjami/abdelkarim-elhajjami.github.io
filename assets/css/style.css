@@ -28,7 +28,7 @@
 }
 
 body {
-  width: min(88%, 1310px);
+  width: min(88%, 960px);
   margin: auto;
   background: var(--paper);
   color: var(--ink);
@@ -54,14 +54,14 @@ h4 {
 }
 
 h1 {
-  margin: 0.25em 0 0.3em;
-  font-size: clamp(3rem, 7.35vw, 6.85rem);
-  line-height: 0.94;
+  margin: 0.35em 0 0.6em;
+  font-size: 2.5rem;
+  line-height: 1.08;
 }
 
 h2 {
-  font-size: clamp(2rem, 2.9vw, 2.75rem);
-  line-height: 1.1;
+  font-size: 1.5rem;
+  line-height: 1.2;
 }
 
 h3 {
@@ -69,8 +69,8 @@ h3 {
 }
 
 h4 {
-  font-size: 1.13rem;
-  line-height: 1.25;
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
 p {
@@ -119,7 +119,7 @@ summary:hover {
 }
 
 section {
-  padding: clamp(36px, 3.3vw, 54px) 0 clamp(52px, 5vw, 82px);
+  padding: 40px 0 52px;
   border-top: 1px solid var(--rule);
 }
 
@@ -178,9 +178,9 @@ details[open] > summary::before {
 .statement {
   max-width: 34em;
   color: var(--ink);
-  font-size: clamp(1.38rem, 2.08vw, 2rem);
+  font-size: 1.25rem;
   font-weight: 450;
-  line-height: 1.26;
+  line-height: 1.35;
   text-wrap: pretty;
 }
 
@@ -205,7 +205,7 @@ details[open] > summary::before {
 /* A narrow label column, then the content */
 .split {
   display: grid;
-  grid-template-columns: 32% minmax(0, 64%);
+  grid-template-columns: 26% minmax(0, 70%);
   gap: 4%;
   align-items: start;
 }
@@ -241,7 +241,7 @@ details[open] > summary::before {
 }
 
 .site-header .contact-button {
-  padding: 11px 20px;
+  padding: 8px 16px;
   border-radius: 30px;
   background: var(--ink);
   color: #fff;
@@ -261,44 +261,35 @@ details[open] > summary::before {
 
 .hero {
   display: grid;
-  grid-template-columns: 47% 53%;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 48px;
   align-items: center;
-  padding: clamp(54px, 5vw, 86px) 0 clamp(52px, 5.1vw, 85px);
-}
-
-.hero-text {
-  position: relative;
-  z-index: 1;
+  padding: 56px 0 28px;
 }
 
 .hero-text p {
-  width: 94%;
-  max-width: 31em;
   text-wrap: pretty;
 }
 
 .hero-text .hero-lead {
-  max-width: 23em;
   color: var(--ink);
-  font-size: clamp(1.2rem, 1.72vw, 1.6rem);
-  line-height: 1.34;
+  font-size: 1.25rem;
+  line-height: 1.4;
 }
 
 .portrait {
-  width: 106%;
-  margin-left: -3%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 59% 50%;
   mix-blend-mode: darken;
 }
 
 .background {
-  display: grid;
-  grid-template-columns: 47fr 53fr;
-  gap: clamp(24px, 3vw, 48px);
-  padding-bottom: clamp(44px, 4.6vw, 76px);
+  padding-bottom: 48px;
 }
 
 .background p {
-  margin: 0;
+  max-width: 692px;
   text-wrap: pretty;
 }
 
@@ -310,8 +301,8 @@ details[open] > summary::before {
 /* Synthline */
 
 .project-head h2 {
-  margin-top: 0.23em;
-  font-size: clamp(2.8rem, 4.9vw, 4.65rem);
+  margin-top: 0.35em;
+  font-size: 2rem;
 }
 
 /* The S of the name, from the baseline to the top of the capitals */
@@ -323,7 +314,6 @@ details[open] > summary::before {
 
 .project-head .statement + p {
   max-width: 40em;
-  font-size: clamp(1rem, 1.27vw, 1.18rem);
 }
 
 .view-switch {
@@ -354,7 +344,7 @@ details[open] > summary::before {
 /* How it works */
 
 .process {
-  margin-top: 26px;
+  margin-top: 32px;
 }
 
 .steps {
@@ -362,11 +352,12 @@ details[open] > summary::before {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--column-gap);
   padding-bottom: 36px;
+  font-size: 0.95rem;
 }
 
 .steps h3 {
-  margin: 21px 0 10px;
-  font-size: clamp(1.15rem, 1.55vw, 1.42rem);
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
 }
 
 /* Inside the SDK */
@@ -381,7 +372,7 @@ details[open] > summary::before {
 
 .sdk-notes h3 {
   margin-bottom: 26px;
-  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-size: 1.25rem;
 }
 
 .sdk-notes h4 {
@@ -466,7 +457,7 @@ details[open] > summary::before {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .scholar {
@@ -477,10 +468,9 @@ details[open] > summary::before {
   white-space: nowrap;
 }
 
-/* The drawing takes the width of one step of the process above */
 .publication {
   display: grid;
-  grid-template-columns: max(200px, calc((100% - 3 * var(--column-gap)) / 4)) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--column-gap);
   align-items: start;
   padding: 26px 0;
@@ -493,8 +483,8 @@ details[open] > summary::before {
 
 .publication h3 {
   max-width: 32em;
-  font-size: clamp(1.12rem, 1.5vw, 1.36rem);
-  line-height: 1.25;
+  font-size: 1.08rem;
+  line-height: 1.35;
   text-wrap: pretty;
 }
 
@@ -542,7 +532,7 @@ details[open] > summary::before {
 /* Contact */
 
 .contact .links {
-  min-height: clamp(2.2rem, 3.2vw, 3rem);
+  min-height: 1.8rem;
   margin-top: 0;
 }
 
@@ -553,17 +543,8 @@ details[open] > summary::before {
     width: 90%;
   }
 
-  h1 {
-    margin: 20px 0 22px;
-  }
-
   .site-header {
     padding: 18px 0;
-  }
-
-  .hero {
-    grid-template-columns: 49% 51%;
-    padding: 42px 0;
   }
 
   .steps {
@@ -580,7 +561,7 @@ details[open] > summary::before {
 
 @media (max-width: 700px) {
   h1 {
-    font-size: clamp(3.05rem, 15.65vw, 5.5rem);
+    font-size: 2.1rem;
   }
 
   section {
@@ -611,28 +592,17 @@ details[open] > summary::before {
     display: flex;
     flex-direction: column;
     align-items: start;
-    gap: 18px;
-    padding: 42px 0 24px;
-  }
-
-  .hero-text p {
-    width: 100%;
-  }
-
-  .hero-text .hero-lead {
-    font-size: 1.25rem;
+    gap: 24px;
+    padding: 36px 0 20px;
   }
 
   .portrait {
-    width: 100%;
-    max-width: 470px;
-    margin: 0 auto;
+    order: -1;
+    width: 150px;
   }
 
   .background {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 8px 0 40px;
+    padding-bottom: 40px;
   }
 
   .view-switch {
@@ -640,7 +610,7 @@ details[open] > summary::before {
   }
 
   .process {
-    max-width: 460px;
+    max-width: 400px;
     margin-top: 22px;
   }
 
@@ -652,7 +622,6 @@ details[open] > summary::before {
 
   .steps h3 {
     margin: 0 0 6px;
-    font-size: 1.21rem;
   }
 
   .code pre {
@@ -668,10 +637,6 @@ details[open] > summary::before {
   .publication {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
-  }
-
-  .publication > img {
-    width: min(64%, 260px);
   }
 
   .publication-link {
